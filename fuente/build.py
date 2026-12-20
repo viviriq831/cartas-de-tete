@@ -2,8 +2,10 @@ import re, base64
 from collections import Counter
 src = open(__import__('os').path.join(__import__('os').path.dirname(__file__),'index.src.html')).read()
 scans = []
-html = ''.join(f'<img src="{p}" alt="Carta original, página {i+1}">' for i, p in enumerate(scans)) or '<div class="empty"><p class="typed">Aquí irá el escaneo de la carta original.</p></div>'
-src = src.replace('<!--SCANS-->', html)
+if scans:
+    src = src.replace('<!--SCANS-->', ''.join(f'<img src="{p}" alt="Carta original, página {i+1}">' for i, p in enumerate(scans)))
+else:  # no scans yet: leave the whole section out
+    src = re.sub(r'\s*<section class="scan" id="scan">.*?</section>', '', src, flags=re.S)
 def datauri(path):
     ext = path.rsplit('.', 1)[1]
     mime = {'webp': 'image/webp', 'woff2': 'font/woff2', 'jpg': 'image/jpeg', 'png': 'image/png'}[ext]
