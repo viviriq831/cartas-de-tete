@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Las Cartas de Teté</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Un archivo familiar de cartas antiguas. Sobre papel envejecido con girasoles prensados y timbres, se toca un sobre de correo aéreo que se voltea, rompe su sello de cera y deja salir la carta. Debajo se leen la transcripción en letra caligráfica y el espacio para el escaneo original. Parecido a un álbum de recuerdos o una caja de cartas.">
+<style>
+@font-face{font-family:Title;src:url(../fonts/monsieur-la-doulaise/files/monsieur-la-doulaise-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:Type;src:url(../fonts/special-elite/files/special-elite-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:Petit;src:url(../fonts/fontsource-petit-formal-script-5.3.1/files/petit-formal-script-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:Print;font-weight:500;src:url(../fonts/fontsource-cormorant-garamond-5.3.1/files/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:#E7D3A2;color:#1E2A4A;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body.reading{overflow:hidden}
+html{scrollbar-gutter:stable}
+img{display:block}
+.bg{position:fixed;inset:0;background:url(web/bg2.webp) center/cover;z-index:0}
+.light{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,246,222,.24) 0%,rgba(255,246,222,0) 45%,rgba(60,35,10,.16) 100%)}
+
+/* ---------- landing ---------- */
+.stage{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:clamp(40px,9vh,90px) 16px 70px;overflow:hidden}
+h1{position:relative;z-index:2;margin-top:clamp(50px,10vh,40px);line-height:0;text-align:center}
+.title{width:min(86vw,560px);height:auto}
+.orn{width:min(52vw,260px);margin:14px auto 0;position:relative;z-index:2}
+.pm-ny{position:absolute;top:4%;right:5%;width:clamp(90px,14vw,150px);transform:rotate(-12deg);opacity:.55}
+.pf,.loose{position:absolute;pointer-events:none}
+.pf{filter:drop-shadow(2px 3px 1.5px rgba(60,36,10,.4)) drop-shadow(5px 9px 9px rgba(60,36,10,.18))}
+.loose{filter:drop-shadow(2px 3px 2px rgba(60,36,10,.38)) drop-shadow(4px 7px 7px rgba(60,36,10,.16));z-index:3}
+.pf img,.loose img{width:100%}
+.pf4{display:block;width:100%;aspect-ratio:608/1123;background:url(web/pf4.webp) center/100% 100%}
+.pf3{display:block;width:100%;aspect-ratio:585/1013;background:url(web/pf3.webp) center/100% 100%}
+.f-top{width:150px;left:-22px;top:-150px}.f-top i{transform:scaleY(-1) rotate(-14deg)}
+.f-peek{width:36%;right:-3%;top:-50%;z-index:0}.f-peek i{transform:scaleX(-1) rotate(-12deg)}
+.f-side{width:32%;left:-10%;bottom:-96%;z-index:0}.f-side i{transform:rotate(160deg)}
+.f-low{width:146px;right:-44px;bottom:-122px}.f-low i{transform:rotate(-26deg)}
+.loose.b{width:24%;left:-6%;top:-20%}.loose.b img{transform:rotate(-11deg)}
+.loose.c{width:19%;right:2%;bottom:-26%}.loose.c img{transform:rotate(9deg)}
+.desk{position:relative;margin-top:clamp(40px,7vh,70px);width:min(88vw,480px)}
+.hint{position:relative;margin-top:clamp(56px,8vh,80px);line-height:0;transition:opacity .5s}
+.hint img{width:min(62vw,260px)}
+.is-open .hint{opacity:0}
+.stage{transition:opacity .7s ease}
+body.reading .stage{opacity:0}
+@media (max-width:600px){h1{margin-top:92px}}
+
+/* ---------- envelope ---------- */
+.env{position:relative;z-index:2;width:100%;aspect-ratio:1140/705;perspective:1600px;cursor:pointer;outline:none}
+.env:focus-visible .front{box-shadow:0 0 0 3px rgba(34,51,90,.5)}
+.env3d{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+@keyframes flip{0%{transform:translateZ(0) rotateY(0)}50%{transform:translateZ(70px) rotateY(90deg)}100%{transform:translateZ(0) rotateY(180deg)}}
+@keyframes unflip{0%{transform:translateZ(0) rotateY(180deg)}50%{transform:translateZ(70px) rotateY(90deg)}100%{transform:translateZ(0) rotateY(0)}}
+.env3d>div{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.front{transform:translateZ(.6px);border-radius:3px;background:url(web/env_full.webp) center/cover;box-shadow:1px 2px 2px rgba(60,40,10,.35),7px 13px 22px -7px rgba(70,45,15,.45)}
+.inside{transform:rotateY(180deg) translateZ(.6px);border-radius:3px;background:url(web/inside.webp) center/cover;box-shadow:-1px 2px 2px rgba(60,40,10,.35),-7px 13px 22px -7px rgba(70,45,15,.45)}
+.env3d>.letter{left:5%;right:5%;top:5%;bottom:7%;transform:rotateY(180deg) translateZ(1.2px) translateY(0);background:#F4E8CC url(web/letter_tile.webp) center/220px;box-shadow:inset 0 0 18px rgba(150,100,40,.25);padding:7% 8%;font-family:Petit;color:#1E2A4A;font-size:clamp(7px,2vw,11px);line-height:1.9;overflow:hidden;transition:transform 1s cubic-bezier(.3,.05,.2,1);will-change:transform}
+.letter .lh{font-family:Print;font-weight:500;letter-spacing:.25em;text-align:center;font-size:1.05em;margin-bottom:.6em}
+.pocket{transform:rotateY(180deg) translateZ(1.8px);background:url(web/pocket.webp) center/cover;border-radius:3px}
+.env3d>.flap{bottom:auto;height:57.9%;transform-origin:50% 0;transform-style:preserve-3d;-webkit-backface-visibility:visible;backface-visibility:visible;transform:rotateY(180deg) translateZ(2.4px) rotateX(0deg);transition:transform .75s cubic-bezier(.45,.05,.3,1);will-change:transform}
+.flap>div{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.flap .fo{background:url(web/flap.webp) center/100% 100%}
+.flap .fi{background:url(web/flap_in.webp) center/100% 100%;transform:rotateX(180deg)}
+.seal{position:absolute;left:50%;bottom:-11%;width:18%;transform:translateX(-50%);transition:opacity .3s ease-out,transform .3s ease-out}
+.seal img{width:100%;filter:drop-shadow(2px 3px 2px rgba(30,20,10,.45))}
+.seal span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Title;color:#C9B27A;font-size:clamp(22px,6vw,34px);opacity:.85;text-shadow:-1px -1px 0 rgba(0,0,0,.35)}
+.flipped .env3d{animation:flip 1.05s cubic-bezier(.55,.05,.3,1) both}
+.unflip .env3d{animation:unflip .95s cubic-bezier(.55,.05,.3,1) both}
+.opened .seal{opacity:0;transform:translateX(-50%) scale(1.12) rotate(6deg)}
+.opened .env3d>.flap{transform:rotateY(180deg) translateZ(.9px) rotateX(180deg)}
+.out .env3d>.letter{transform:rotateY(180deg) translateZ(1.2px) translateY(-64%)}
+
+/* ---------- reader ---------- */
+.reader{position:fixed;inset:0;z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
+.reader.show{opacity:1;visibility:visible;transition:opacity .7s ease}
+.reader .bg2{position:fixed;inset:0;background:url(web/bg2.webp) center/cover}
+.reader .bg2::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,246,222,.1),rgba(70,42,12,.28))}
+.rwrap{position:relative;max-width:660px;margin:0 auto;padding:18px 14px 60px;transform:translateY(36px);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.reader.show .rwrap{transform:none}
+.back-btn{position:sticky;top:10px;z-index:5;display:inline-flex;align-items:center;gap:8px;font-family:Type;font-size:14px;color:#2A2A33;background:#F1E4C4 url(web/letter_tile.webp) center/200px;border:0;padding:9px 14px 8px;border-radius:2px;cursor:pointer;box-shadow:1px 2px 2px rgba(60,40,10,.3),4px 7px 12px -4px rgba(60,40,10,.3)}
+.rhead{text-align:center;margin:26px 0 22px}
+.rhead .date{font-family:Type;font-size:14px;color:#3A3640;letter-spacing:.04em}
+.rhead h2{font-family:Title;font-weight:400;font-size:52px;line-height:1.05;color:#13204A;margin-top:4px;text-shadow:1px 3px 5px rgba(58,34,8,.28)}
+.sheet{position:relative;margin:0 auto 30px;padding:34px 22px 40px;background:#F4E8CC url(web/letter_tile.webp) center/320px;box-shadow:1px 2px 2px rgba(60,40,10,.25),7px 13px 24px -8px rgba(60,40,10,.42),inset 0 0 60px rgba(150,100,40,.22)}
+.sheet.tilt-l{transform:rotate(-.6deg)}.sheet.tilt-r{transform:rotate(.5deg)}
+.lhead{text-align:center;font-family:Print;font-weight:500;color:#2B2B3A;margin-bottom:22px}
+.lhead b{display:block;font-weight:500;letter-spacing:.32em;font-size:22px}
+.lhead i{display:block;font-style:normal;letter-spacing:.06em;font-size:10px;margin-top:4px;text-transform:uppercase}
+.script{font-family:Petit;font-size:16.5px;line-height:2.05;color:#1E2A4A}
+.script p{margin:0 0 .5em;text-indent:1.6em}
+.script p.ni{text-indent:0}
+.script .right{text-align:right}
+.script .sign{text-align:right;margin-top:.4em}
+.script .sign span{display:block;font-family:Title;font-size:40px;line-height:1.1;margin-right:.2em}
+.juntos{color:#4E2F5E;border-bottom:1.5px solid #4E2F5E;padding:0 1px}
+.typed{font-family:Type;font-size:13.5px;line-height:1.75;color:#36323C;letter-spacing:.01em}
+.ed{margin-top:.8em;text-indent:0!important}
+.label{text-align:center;margin:40px 0 16px}
+.label .typed{display:inline-block;max-width:30em}
+.postits{display:flex;flex-direction:column;align-items:center;gap:20px;margin-bottom:40px}
+.postit{width:min(80vw,300px);padding:22px 20px 24px;background:#C8B3DE url(web/letter_tile.webp) center/240px;background-blend-mode:multiply;font-family:Petit;font-size:15.5px;line-height:1.85;color:#24203A;box-shadow:1px 2px 2px rgba(50,30,60,.3),6px 11px 16px -6px rgba(50,30,60,.35)}
+.postit:nth-child(1){transform:rotate(-2.2deg)}
+.postit:nth-child(2){transform:rotate(1.6deg)}
+.postit .d{display:block;text-align:right;margin-top:6px}
+.note{padding:30px 24px 34px}
+.note p{margin:0 0 1em}
+.scan h3,.note h3{font-family:Title;font-weight:400;font-size:40px;color:#13204A;text-align:center;margin-bottom:14px;text-shadow:1px 3px 5px rgba(58,34,8,.25)}
+.scan img{width:100%;margin:0 auto 16px;box-shadow:1px 2px 2px rgba(60,40,10,.3),6px 12px 20px -8px rgba(60,40,10,.4)}
+.scan .empty{border:1.5px dashed rgba(60,40,20,.35);padding:46px 18px;text-align:center}
+.end{text-align:center;margin-top:24px}
+@media (min-width:700px){.sheet{padding:48px 54px 54px}.script{font-size:18px}.rhead h2{font-size:64px}}
+@media (prefers-reduced-motion:reduce){.env3d,.env3d>div,.seal,.reader,.rwrap,.stage{transition:none!important;animation-duration:1ms!important}}
+</style></head><body>
+<div class="bg"></div><div class="light"></div>
+<main class="stage" id="stage">
+<img class="pm-ny" src="web/pm_ny.webp" alt="">
+<div class="pf f-top"><i class="pf3"></i></div>
+<h1><img class="title" src="web/title.webp" alt="Las Cartas de Teté"></h1>
+<img class="orn" src="web/flourish.webp" alt="">
+<div class="desk">
+  <div class="pf f-peek"><i class="pf4"></i></div>
+  <div class="pf f-side"><i class="pf4"></i></div>
+  <div class="loose b"><img src="web/stamp_b.webp" alt=""></div>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Abrir la carta del 2 de agosto de 1954">
+    <div class="env3d">
+      <div class="front"></div>
+      <div class="inside"></div>
+      <div class="letter" aria-hidden="true">
+        <div class="lh">THE DRAKE</div>
+        <div style="text-align:right">2 Agosto 1954</div>
+        <div>Srita. Ma Esther Turrent:</div>
+        <div style="text-indent:1.6em">Ahora sí que falta poco para que nos veamos y podamos ser felices otra vez. Estoy seguro que los dos hemos aprendido la lección…</div>
+      </div>
+      <div class="pocket"></div>
+      <div class="flap"><div class="fo"><div class="seal"><img src="web/seal.webp" alt=""><span>E</span></div></div><div class="fi"></div></div>
+    </div>
+  </div>
+  <div class="loose c"><img src="web/stamp_c.webp" alt=""></div>
+</div>
+<div class="pf f-low"><i class="pf3"></i></div>
+<p class="hint"><img src="web/hint.webp" alt="toca el sobre para abrirlo"></p>
+</main>
+
+<section class="reader" id="reader" aria-label="Carta del 2 de agosto de 1954" aria-hidden="true">
+<div class="bg2"></div>
+<div class="rwrap">
+  <button class="back-btn" id="close" type="button">&larr; guardar la carta</button>
+
+  <header class="rhead">
+    <div class="date">Chicago, 2 de agosto de 1954</div>
+    <h2>Eugenio a Esther</h2>
+  </header>
+
+  <article class="sheet tilt-l">
+    <div class="lhead"><b>THE DRAKE</b><i>Lake Shore Drive and Upper Michigan Avenue</i><i>Chicago 11, Illinois</i></div>
+    <div class="script">
+      <p class="ni right">2 Agosto 1954</p>
+      <p class="ni">Srita. Ma Esther Turrent:</p>
+      <p>Ahora si que falta poco para que nos veamos y podamos ser felices otra vez. Estoy seguro que los dos hemos aprendido la lección y vamos a ponernos a aprovechar todo el tiempo que estemos juntos para gozar del amor tan grande que nos tenemos y no desaprovechar ni un segundo con malos entendimientos o malos modos. Yo te prometo por centésima vez que voy a ser otro contigo, el verdadero, el que siempre he debido ser, pero que desgraciadamente he disfrazado la mayor parte del tiempo debido a mi mal carácter, pero ahora sí, (...) he tener que pedir paz por lo cariñoso y romántico y bueno que voy a ser con mi adorada muñequita.</p>
+      <p>¡Quiéreme tu mucho! No creas que me quieres tú más que yo, ni yo mas que tú, que nuestro amor sea tan grande que no se pueda comparar con ningún otro y que sea ejemplo para los demás, que tu seas tan feliz conmigo como yo lo soy contigo, pues no puedo desearte mayor felicidad que la que yo siento estando a tu lado, pues no creo exista en este mundo. Sé mia siempre, como yo lo soy y seré tuyo toda mi vida y también después de la muerte, pues le pido a Dios que nuestras almas no se separen y vivan con “el” toda la eternidad.</p>
+      <p>Quisiera poderte decirte cosas amorosas, pero de mi corazón solo salen las viejas frases de “Te adoro, eres mi vida, muñequita mía, etc; pero creo que tú cada vez que las oigas (...) y quisiera pudieras comprender lo que quiero expresar con ellas. A mi me parece maravilloso oír de tus labios todas esas frases, y nunca me parecen repetidas, sino nuevas y brillantes cada vez, pues son portadoras de las noticias que me trae la vida y la felicidad, que cada vez que oigo “Te quiero muchísimo gordis!, no necesito oir nada más, y no quisiera saber otras palabras que no fueran esas y solo pienso en la felicidad que me traen.</p>
+      <p>Chaparrita linda, yo te idolatro, y quiero con todo el alma. Te mando la bendición y unos besos que te daré al llegar.</p>
+      <div class="sign">Tuyo,<span>Eugenio</span></div>
+      <p class="ni" style="margin-top:1em">PD: sólo el día 3 sin tí, paso el 4to contigo “<span class="juntos">JUNTOS</span>”</p>
+      <p class="typed ed">(y escrito con otra pluma, Esther escribe y subraya Juntos)</p>
+    </div>
+  </article>
+
+  <div class="label"><span class="typed">En dos post-its morados, Teté re-escribe:</span></div>
+  <div class="postits">
+    <div class="postit">Sé mia siempre como yo lo soy, y también después de la muerte pues le pido a Dios</div>
+    <div class="postit">que nuestros almas no se separen y vivan como “El” toda la eternidad<span class="d">27/V/05</span></div>
+  </div>
+
+  <div class="label"><span class="typed">Otra hoja, del 18 de julio de 1954</span></div>
+  <article class="sheet tilt-r">
+    <div class="lhead"><b>THE BILTMORE</b><i>New York</i></div>
+    <div class="script">
+      <p class="ni right">18 Julio 1954</p>
+      <p class="ni">Srita. Ma Esther Turrent</p>
+      <p class="ni">Muñequita de mi alma:</p>
+      <p>Hoy recibí tu carta no sabes lo contento que estoy de tenerla en mis manos y junto con ella un pedazo de mi tetecita adorada.</p>
+      <p>¡Eres linda morena mia!</p>
+      <p>Estas preciosa en el retrato, pero eres mucho mejor tu en persona.</p>
+      <p>Que gusto me dá que me escribas como lo haces, tan lindo y bien, has de decir que yo no sé decir nada cuando escribo, pero ya sabes como soy de tonto para estas cosas. Yo solo puedo asegurarte que te idolatro sobre todas las cosas y que no vivo (...)</p>
+      <p>(...) nos casemos, que gracias a Dios va a ser pronto ?no vidita?</p>
+      <p>Tengo unos deseos enormes de saber más cosas de tí, pues solo dices que estás tristísima y no se si te has sentido bien y portado como a mi me gusta.</p>
+      <p>Tu gordo está bien, y solo pensando en el regreso. Espero regresar mas delgado (aunque no lo creas) para hacer buena pareja con la más linda de todas las mujeres del mundo.</p>
+      <p>Noviecita mia, sigue pensando y queriendome como me dices, pues palabra que yo solo deseo estar lo más pronto contigo y que los días que faltan para el matrimonio(...) pienso más que para tí.</p>
+      <p>Tienes razón al decir que he visitado algunos de los lugares en que estuvimos juntos, hoy pasé por el Hotel en dode nos hospedamos no sabes cuanto me acordé de tí.</p>
+      <p>También compré mis (...) en una de las tiendas a las que fuí contigo, y me acordé que en ese viaje todo lo compré a tu gusto. Ojalá que lo que compre ahora te guste.</p>
+      <p>Solo lo voy a arrugar para que pueda pasar por usado</p>
+    </div>
+  </article>
+
+  <section class="scan" id="scan">
+    <h3>La carta original</h3>
+    <!--SCANS-->
+  </section>
+
+  <div class="label" style="margin-top:44px"><span class="typed">Comentario al margen de Valeria:</span></div>
+  <article class="sheet note tilt-l">
+    <div class="typed">
+      <p>“Escuchar es tocar a distancia” leí ayer en Desierto Sonoro. Ella cuanta esa noche, yo le leo la carta que alguna vez él escribió –un tren de cercanía à la distancia.</p>
+      <p>Leo la carta. 1954, piensa Teté. Esa noche del 14 de Julio, 13 más bien 14, bailábamos y nos hicimos novios. El no se sentía muy bien, tenía fiebre; eso estaba fatal por que ahí estábamos, muy agusto bailando. Me dijo: si tu ya me dices que sí entonces ya, y le dije que sí, y ahí empezó todo. 1954…Noviembre de 1955 fue su boda.</p>
+      <p>Hubo muchos tropiezos como dice Teté, pero este hombre sigue enamorando con sus palabras desde la tumba.</p>
+    </div>
+  </article>
+
+  <div class="end"><button class="back-btn" id="close2" type="button">&larr; guardar la carta</button></div>
+</div>
+</section>
+
+<script>
+{
+  const env=document.getElementById('env'), stage=document.getElementById('stage'),
+        reader=document.getElementById('reader'), body=document.body;
+  let busy=false, timers=[];
+  let reduce=false; try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  const later=(fn,ms)=>timers.push(setTimeout(fn,reduce?0:ms));
+  const clear=()=>{timers.forEach(clearTimeout);timers=[]};
+  // decode the hidden back-side images up front so the flip never waits on them
+  const warm=()=>{for(const el of document.querySelectorAll('.inside,.pocket,.flap .fo,.flap .fi,.env3d>.letter,.reader .bg2')){
+    const m=/url\(["']?(.*?)["']?\)/.exec(getComputedStyle(el).backgroundImage||'');
+    if(m){const im=new Image();im.src=m[1];if(im.decode)im.decode().catch(()=>{})}}};
+  if(document.readyState==='complete')warm();else addEventListener('load',warm);
+  const showReader=()=>{
+    reader.scrollTop=0; reader.setAttribute('aria-hidden','false');
+    reader.classList.add('show'); body.classList.add('reading');
+    later(()=>{busy=false;document.getElementById('close').focus({preventScroll:true})},700);
+  };
+  const open=()=>{
+    if(busy) return; busy=true; clear();
+    stage.classList.add('is-open');
+    requestAnimationFrame(()=>env.classList.add('flipped'));
+    later(()=>env.classList.add('opened'),950);
+    later(()=>env.classList.add('out'),1550);
+    later(showReader,2350);
+  };
+  const close=()=>{
+    clear(); busy=true;
+    reader.classList.remove('show'); reader.setAttribute('aria-hidden','true'); body.classList.remove('reading');
+    later(()=>env.classList.remove('out'),350);
+    later(()=>env.classList.remove('opened'),1100);
+    later(()=>{env.classList.remove('flipped');env.classList.add('unflip')},1750);
+    later(()=>{env.classList.remove('unflip');stage.classList.remove('is-open');busy=false;env.focus({preventScroll:true})},2750);
+  };
+  env.addEventListener('click',open);
+  env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  document.getElementById('close').addEventListener('click',close);
+  document.getElementById('close2').addEventListener('click',close);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&reader.classList.contains('show'))close()});
+}
+</script>
+</body></html>
